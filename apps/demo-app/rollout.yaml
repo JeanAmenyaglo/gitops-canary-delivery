@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
         - name: demo-app
-          image: hashicorp/http-echo:1.0
+          image: hashicorp/http-echo:9.9.9
           args:
             - "-text=Hello from version 3"
           ports:
