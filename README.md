@@ -26,6 +26,7 @@ argocd/
   application.yaml   tells ArgoCD which folder of this repo to watch and where to deploy it
 docs/
   architecture.svg   architecture diagram
+  ai-prompt.md       reusable prompt and lessons for building a similar setup
 ```
 
 ## How it works
