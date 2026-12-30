@@ -1,15 +1,24 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   name: demo-app
   namespace: demo
   labels:
     app: demo-app
 spec:
-  replicas: 2
+  replicas: 5
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: demo-app
+  strategy:
+    canary:
+      steps:
+        - setWeight: 20
+        - pause: {}
+        - setWeight: 60
+        - pause:
+            duration: 30s
   template:
     metadata:
       labels:
